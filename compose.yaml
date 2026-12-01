@@ -1,0 +1,10 @@
+services:
+  terracoin:
+    image: ghcr.io/arqop/terracoin:v0.12.2.5
+    restart: unless-stopped
+    user: "10001:10001"
+    ports:
+      - "13333:13333"
+    volumes:
+      - ./terracoin-data:/home/terracoin/.terracoincore
+      - ./terracoin.conf:/home/terracoin/.terracoincore/terracoin.conf:ro
