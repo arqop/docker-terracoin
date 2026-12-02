@@ -11,9 +11,10 @@ COPY --from=fetch /tmp/bin/terracoin-cli /usr/local/bin/terracoin-cli
 COPY licenses/upstream-COPYING /usr/share/doc/terracoin/upstream-COPYING
 ENV HOME=/home/terracoin
 WORKDIR /home/terracoin
+COPY --chmod=755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 USER 10001:10001
 VOLUME ["/home/terracoin/.terracoincore"]
 EXPOSE 13333
 HEALTHCHECK --interval=5m --timeout=10s --start-period=2m --retries=3 CMD terracoin-cli -datadir=/home/terracoin/.terracoincore getblockcount >/dev/null || exit 1
-ENTRYPOINT ["terracoind"]
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 CMD ["-datadir=/home/terracoin/.terracoincore", "-conf=/home/terracoin/.terracoincore/terracoin.conf", "-printtoconsole"]
