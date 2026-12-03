@@ -21,7 +21,6 @@ services:
       - "13333:13333"
     volumes:
       - ./terracoin-data:/home/terracoin/.terracoincore
-      - ./terracoin.conf:/home/terracoin/.terracoincore/terracoin.conf:rw
     networks:
       terracoin_rpc_backend:
         ipv4_address: 10.240.23.2
