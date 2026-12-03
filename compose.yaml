@@ -28,6 +28,7 @@ services:
 networks:
   terracoin_rpc_backend:
     driver: bridge
+    enable_ipv6: true
     ipam:
       config:
         - subnet: "10.240.23.0/24"
